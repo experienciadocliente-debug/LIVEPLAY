@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="description" content="LIVEPLAY - Pad Worship App PWA">
+    <title>LIVEPLAY - Pad Worship</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%230f172a' width='192' height='192'/><circle cx='96' cy='96' r='60' fill='%23ef4444'/></svg>">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1a1f3a 100%);
+            color: #f1f5f9;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2em;
+            background: linear-gradient(135deg, #ef4444, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .section h2 {
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            color: #3b82f6;
+        }
+
+        .control-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.9em;
+            margin-bottom: 8px;
+            color: #cbd5e1;
+        }
+
+        select, input[type="range"], input[type="number"], input[type="text"], textarea {
+            width: 100%;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            color: #f1f5f9;
+            font-size: 1em;
+        }
+
+        input[type="range"] {
+            padding: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 10px;
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            transform: translateY(-2px);
+        }
+
+        button.playing {
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+        }
+
+        button.playing:hover {
+            background: linear-gradient(135deg, #16a34a, #15803d);
+        }
+
+        .value-display {
+            display: inline-block;
+            background: rgba(59, 130, 246, 0.2);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .setlist {
+            max-height: 300px;
+            overflow-y: auto;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            padding: 10px;
+        }
+
+        .setlist-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 10px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .setlist-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .setlist-item.active {
+            background: rgba(59, 130, 246, 0.2);
+            border-left: 3px solid #3b82f6;
+        }
+
+        .setlist-info {
+            flex: 1;
+        }
+
+        .setlist-name {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .setlist-meta {
+            font-size: 0.85em;
+            color: #94a3b8;
+        }
+
+        .setlist-remove {
+            background: rgba(239, 68, 68, 0.3);
+            border: none;
+            color: #ef4444;
+            padding: 4px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9em;
+        }
+
+        .setlist-remove:hover {
+            background: rgba(239, 68, 68, 0.5);
+        }
+
+        .current-song {
+            background: rgba(59, 130, 246, 0.2);
+            border: 2px solid #3b82f6;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .current-song-name {
+            font-size: 1.3em;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .current-song-info {
+            font-size: 0.9em;
+            color: #cbd5e1;
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.5em;
+            }
+
+            .section {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎵 LIVEPLAY</h1>
+
+        <div class="current-song" id="currentSong" style="display: none;">
+            <div class="current-song-name" id="songName"></div>
+            <div class="current-song-info" id="songInfo"></div>
+        </div>
+
+        <!-- PAD SECTION -->
+        <div class="section">
+            <h2>Pad Worship</h2>
+            <div class="control-group">
+                <label>Tom <span class="value-display" id="toneDisplay">C</span></label>
+                <select id="toneSelect">
+                    <option value="C">C (Dó)</option>
+                    <option value="Db">Db (Dó#)</option>
+                    <option value="D">D (Ré)</option>
+                    <option value="Eb">Eb (Ré#)</option>
+                    <option value="E">E (Mi)</option>
+                    <option value="F">F (Fá)</option>
+                    <option value="Gb">Gb (Fá#)</option>
+                    <option value="G">G (Sol)</option>
+                    <option value="Ab">Ab (Sol#)</option>
+                    <option value="A">A (Lá)</option>
+                    <option value="Bb">Bb (Lá#)</option>
+                    <option value="B">B (Si)</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label>Volume <span class="value-display" id="padVolumeDisplay">50%</span></label>
+                <input type="range" id="padVolume" min="0" max="100" value="50">
+            </div>
+            <button id="padButton">▶ Pad</button>
+        </div>
+
+        <!-- METRONOME SECTION -->
+        <div class="section">
+            <h2>Metrônomo</h2>
+            <div class="control-group">
+                <label>BPM <span class="value-display" id="bpmDisplay">120</span></label>
+                <input type="range" id="bpm" min="40" max="240" value="120">
+            </div>
+            <div class="control-group">
+                <label>Andamento</label>
+                <select id="timeSignature">
+                    <option value="4/4">4/4</option>
+                    <option value="3/4">3/4</option>
+                    <option value="2/4">2/4</option>
+                    <option value="6/8">6/8</option>
+                    <option value="4/8">4/8</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label>Volume <span class="value-display" id="clickVolumeDisplay">30%</span></label>
+                <input type="range" id="clickVolume" min="0" max="100" value="30">
+            </div>
+            <button id="metronomeButton">▶ Metrônomo</button>
+        </div>
+
+        <!-- SET LIST SECTION -->
+        <div class="section">
+            <h2>Set List</h2>
+            <div class="control-group">
+                <label>Nome da Música</label>
+                <input type="text" id="songNameInput" placeholder="Ex: Graça Maior">
+            </div>
+            <div class="control-group">
+                <label>Tom</label>
+                <select id="songTone">
+                    <option value="C">C (Dó)</option>
+                    <option value="Db">Db (Dó#)</option>
+                    <option value="D">D (Ré)</option>
+                    <option value="Eb">Eb (Ré#)</option>
+                    <option value="E">E (Mi)</option>
+                    <option value="F">F (Fá)</option>
+                    <option value="Gb">Gb (Fá#)</option>
+                    <option value="G">G (Sol)</option>
+                    <option value="Ab">Ab (Sol#)</option>
+                    <option value="A">A (Lá)</option>
+                    <option value="Bb">Bb (Lá#)</option>
+                    <option value="B">B (Si)</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label>BPM</label>
+                <input type="number" id="songBpm" placeholder="120" min="40" max="240" value="120">
+            </div>
+            <div class="control-group">
+                <label>Andamento</label>
+                <select id="songTimeSignature">
+                    <option value="4/4">4/4</option>
+                    <option value="3/4">3/4</option>
+                    <option value="2/4">2/4</option>
+                    <option value="6/8">6/8</option>
+                    <option value="4/8">4/8</option>
+                </select>
+            </div>
+            <button id="addToSetList">+ Adicionar à Set List</button>
+
+            <div class="setlist" id="setlist"></div>
+        </div>
+    </div>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js').catch(() => {});
+        }
+
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+
+        let padOscillator = null;
+        let padGain = null;
+        let padPan = null;
+
+        let metronomeOscillator = null;
+        let metronomeGain = null;
+        let metronomePan = null;
+
+        let metronomeInterval = null;
+        let metronomeCounter = 0;
+
+        let isPlayingPad = false;
+        let isPlayingMetronome = false;
+        let currentSetList = JSON.parse(localStorage.getItem('setList') || '[]');
+        let currentSongIndex = -1;
+
+        const toneSelect = document.getElementById('toneSelect');
+        const toneDisplay = document.getElementById('toneDisplay');
+        const padVolume = document.getElementById('padVolume');
+        const padVolumeDisplay = document.getElementById('padVolumeDisplay');
+        const padButton = document.getElementById('padButton');
+
+        const bpm = document.getElementById('bpm');
+        const bpmDisplay = document.getElementById('bpmDisplay');
+        const timeSignature = document.getElementById('timeSignature');
+        const clickVolume = document.getElementById('clickVolume');
+        const clickVolumeDisplay = document.getElementById('clickVolumeDisplay');
+        const metronomeButton = document.getElementById('metronomeButton');
+
+        const songNameInput = document.getElementById('songNameInput');
+        const songTone = document.getElementById('songTone');
+        const songBpm = document.getElementById('songBpm');
+        const songTimeSignature = document.getElementById('songTimeSignature');
+        const addToSetListBtn = document.getElementById('addToSetList');
+        const setlistContainer = document.getElementById('setlist');
+        const currentSongDiv = document.getElementById('currentSong');
+
+        const toneFrequencies = {
+            'C': 261.63, 'Db': 277.18, 'D': 293.66, 'Eb': 311.13,
+            'E': 329.63, 'F': 349.23, 'Gb': 369.99, 'G': 392.00,
+            'Ab': 415.30, 'A': 440.00, 'Bb': 466.16, 'B': 493.88
+        };
+
+        function playPad() {
+            if (isPlayingPad) {
+                stopPad();
+                return;
+            }
+
+            isPlayingPad = true;
+            padButton.classList.add('playing');
+            padButton.textContent = '⏹ Pad';
+
+            const tone = toneSelect.value;
+            const audioFile = `audio/${tone} 1.m4a`;
+
+            const request = new XMLHttpRequest();
+            request.open('GET', audioFile, true);
+            request.responseType = 'arraybuffer';
+
+            request.onload = () => {
+                audioContext.decodeAudioData(request.response, (buffer) => {
+                    const source = audioContext.createBufferSource();
+                    source.buffer = buffer;
+
+                    padGain = audioContext.createGain();
+                    padPan = audioContext.createStereoPanner();
+
+                    padGain.gain.value = padVolume.value / 100;
+                    padPan.pan.value = 1;
+
+                    source.connect(padGain);
+                    padGain.connect(padPan);
+                    padPan.connect(audioContext.destination);
+
+                    source.loop = true;
+                    source.start(0);
+                }, () => {
+                    alert('Erro ao carregar áudio: ' + audioFile);
+                    stopPad();
+                });
+            };
+
+            request.onerror = () => {
+                alert('Arquivo não encontrado: ' + audioFile);
+                stopPad();
+            };
+
+            request.send();
+        }
+
+        function stopPad() {
+            isPlayingPad = false;
+            padButton.classList.remove('playing');
+            padButton.textContent = '▶ Pad';
+            if (padGain) padGain.gain.value = 0;
+        }
+
+        function playMetronome() {
+            if (isPlayingMetronome) {
+                stopMetronome();
+                return;
+            }
+
+            isPlayingMetronome = true;
+            metronomeButton.classList.add('playing');
+            metronomeButton.textContent = '⏹ Metrônomo';
+            metronomeCounter = 0;
+
+            const bpmValue = parseFloat(bpm.value);
+            const beatDuration = 60 / bpmValue;
+
+            playMetronomeBeat();
+
+            metronomeInterval = setInterval(() => {
+                metronomeCounter++;
+                const timeSigParts = timeSignature.value.split('/');
+                const beatsPerMeasure = parseInt(timeSigParts[0]);
+
+                if (metronomeCounter >= beatsPerMeasure) {
+                    metronomeCounter = 0;
+                }
+
+                playMetronomeBeat();
+            }, beatDuration * 1000);
+        }
+
+        function playMetronomeBeat() {
+            const freq = metronomeCounter === 0 ? 1200 : 1000;
+            const duration = 0.1;
+
+            metronomeOscillator = audioContext.createOscillator();
+            metronomeGain = audioContext.createGain();
+            metronomePan = audioContext.createStereoPanner();
+
+            metronomeOscillator.frequency.value = freq;
+            metronomeGain.gain.setValueAtTime(clickVolume.value / 100, audioContext.currentTime);
+            metronomeGain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + duration);
+            metronomePan.pan.value = -1;
+
+            metronomeOscillator.connect(metronomeGain);
+            metronomeGain.connect(metronomePan);
+            metronomePan.connect(audioContext.destination);
+
+            metronomeOscillator.start(audioContext.currentTime);
+            metronomeOscillator.stop(audioContext.currentTime + duration);
+        }
+
+        function stopMetronome() {
+            isPlayingMetronome = false;
+            metronomeButton.classList.remove('playing');
+            metronomeButton.textContent = '▶ Metrônomo';
+            if (metronomeInterval) clearInterval(metronomeInterval);
+            if (metronomeOscillator) metronomeOscillator.stop();
+        }
+
+        function renderSetList() {
+            setlistContainer.innerHTML = '';
+            currentSetList.forEach((song, idx) => {
+                const div = document.createElement('div');
+                div.className = 'setlist-item' + (idx === currentSongIndex ? ' active' : '');
+                div.innerHTML = `
+                    <div class="setlist-info">
+                        <div class="setlist-name">${song.name}</div>
+                        <div class="setlist-meta">${song.tone} • ${song.bpm} BPM • ${song.time}</div>
+                    </div>
+                    <button class="setlist-remove" onclick="removeSong(${idx})">✕</button>
+                `;
+                div.onclick = () => loadSong(idx);
+                setlistContainer.appendChild(div);
+            });
+        }
+
+        function addSong() {
+            if (!songNameInput.value) {
+                alert('Digite o nome da música');
+                return;
+            }
+
+            const song = {
+                name: songNameInput.value,
+                tone: songTone.value,
+                bpm: songBpm.value,
+                time: songTimeSignature.value
+            };
+
+            currentSetList.push(song);
+            localStorage.setItem('setList', JSON.stringify(currentSetList));
+            renderSetList();
+            songNameInput.value = '';
+        }
+
+        function removeSong(idx) {
+            currentSetList.splice(idx, 1);
+            if (currentSongIndex === idx) currentSongIndex = -1;
+            localStorage.setItem('setList', JSON.stringify(currentSetList));
+            renderSetList();
+        }
+
+        function loadSong(idx) {
+            const song = currentSetList[idx];
+            toneSelect.value = song.tone;
+            toneDisplay.textContent = song.tone;
+            bpm.value = song.bpm;
+            bpmDisplay.textContent = song.bpm;
+            timeSignature.value = song.time;
+            currentSongIndex = idx;
+
+            currentSongDiv.style.display = 'block';
+            document.getElementById('songName').textContent = song.name;
+            document.getElementById('songInfo').textContent = `${song.tone} • ${song.bpm} BPM • ${song.time}`;
+
+            renderSetList();
+        }
+
+        toneSelect.addEventListener('change', (e) => {
+            toneDisplay.textContent = e.target.value;
+        });
+
+        padVolume.addEventListener('input', (e) => {
+            padVolumeDisplay.textContent = e.target.value + '%';
+            if (padGain) padGain.gain.value = e.target.value / 100;
+        });
+
+        bpm.addEventListener('input', (e) => {
+            bpmDisplay.textContent = e.target.value;
+        });
+
+        clickVolume.addEventListener('input', (e) => {
+            clickVolumeDisplay.textContent = e.target.value + '%';
+        });
+
+        padButton.addEventListener('click', playPad);
+        metronomeButton.addEventListener('click', playMetronome);
+        addToSetListBtn.addEventListener('click', addSong);
+
+        songNameInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') addSong();
+        });
+
+        renderSetList();
+    </script>
+</body>
+</html>
