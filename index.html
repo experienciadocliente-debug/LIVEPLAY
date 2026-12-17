@@ -24,55 +24,127 @@
             overflow: hidden;
         }
 
-        /* HEADER */
-        .header {
-            background: rgba(15, 23, 42, 0.95);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(6, 182, 212, 0.2);
-            padding: 12px 20px;
+        /* MAIN HORIZONTAL LAYOUT */
+        .main-container {
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 100;
+            height: 100vh;
+            gap: 0;
         }
 
-        .header h1 {
-            font-size: 1.3em;
+        /* LEFT SIDE - TAP TEMPO & BPM */
+        .left-panel {
+            flex: 0 0 280px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.05), rgba(14, 165, 233, 0.05));
+            border-right: 2px solid rgba(6, 182, 212, 0.2);
+            gap: 30px;
+        }
+
+        .header-left {
+            font-size: 1em;
+            font-weight: 700;
             background: linear-gradient(135deg, #06b6d4, #0ea5e9);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            font-weight: 700;
+            text-align: center;
         }
 
-        .header-status {
+        .bpm-display {
+            text-align: center;
+        }
+
+        .bpm-value {
+            font-size: 3em;
+            font-weight: 700;
+            color: #06b6d4;
+            font-family: 'Monaco', 'Courier New', monospace;
+            line-height: 1;
+            text-shadow: 0 0 20px rgba(6, 182, 212, 0.3);
+        }
+
+        .bpm-label {
             font-size: 0.75em;
             color: #94a3b8;
-            padding: 4px 12px;
-            background: rgba(148, 163, 184, 0.1);
-            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 8px;
         }
 
-        /* MAIN CONSOLE */
-        .console {
+        /* TAP TEMPO BUTTON */
+        .tap-tempo-btn {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            border: 3px solid #06b6d4;
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(14, 165, 233, 0.2));
+            color: #06b6d4;
+            font-size: 1.8em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.1s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 40px rgba(6, 182, 212, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tap-tempo-btn:hover {
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.4), rgba(14, 165, 233, 0.4));
+            box-shadow: 0 0 60px rgba(6, 182, 212, 0.4);
+            transform: scale(1.05);
+        }
+
+        .tap-tempo-btn:active {
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.6), rgba(14, 165, 233, 0.6));
+            transform: scale(0.95);
+        }
+
+        .tap-tempo-pulse {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 3px solid #06b6d4;
+            pointer-events: none;
+            animation: pulse-ring 0.6s ease-out;
+        }
+
+        @keyframes pulse-ring {
+            from {
+                transform: scale(0.8);
+                opacity: 1;
+            }
+            to {
+                transform: scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        /* CENTER - MIXER DANTE */
+        .center-panel {
+            flex: 1;
             display: flex;
             flex-direction: column;
-            height: calc(100vh - 60px);
             overflow-y: auto;
-            padding-bottom: 20px;
+            padding: 20px;
+            gap: 20px;
         }
 
-        /* MIXER SECTION - Tipo Dante */
         .mixer-container {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
-            gap: 15px;
-            padding: 20px;
+            gap: 12px;
+            padding: 15px;
             background: rgba(255, 255, 255, 0.02);
-            border-bottom: 1px solid rgba(6, 182, 212, 0.1);
-            overflow-x: auto;
+            border: 1px solid rgba(6, 182, 212, 0.1);
+            border-radius: 8px;
         }
 
         .mixer-channel {
@@ -119,113 +191,29 @@
             font-family: 'Monaco', 'Courier New', monospace;
         }
 
-        /* MAIN CONTROL AREA */
-        .main-control {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 40px 20px;
-            gap: 30px;
-        }
-
-        /* BPM DISPLAY */
-        .bpm-display {
-            text-align: center;
-        }
-
-        .bpm-value {
-            font-size: 3.5em;
-            font-weight: 700;
-            color: #06b6d4;
-            font-family: 'Monaco', 'Courier New', monospace;
-            line-height: 1;
-            margin-bottom: 8px;
-            text-shadow: 0 0 20px rgba(6, 182, 212, 0.3);
-        }
-
-        .bpm-label {
-            font-size: 0.85em;
-            color: #94a3b8;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        /* TAP TEMPO BUTTON - MASSIVE */
-        .tap-tempo-btn {
-            width: 180px;
-            height: 180px;
-            border-radius: 50%;
-            border: 3px solid #06b6d4;
-            background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(14, 165, 233, 0.2));
-            color: #06b6d4;
-            font-size: 2em;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.1s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 0 40px rgba(6, 182, 212, 0.2);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .tap-tempo-btn:hover {
-            background: linear-gradient(135deg, rgba(6, 182, 212, 0.4), rgba(14, 165, 233, 0.4));
-            box-shadow: 0 0 60px rgba(6, 182, 212, 0.4);
-            transform: scale(1.05);
-        }
-
-        .tap-tempo-btn:active {
-            background: linear-gradient(135deg, rgba(6, 182, 212, 0.6), rgba(14, 165, 233, 0.6));
-            transform: scale(0.95);
-        }
-
-        .tap-tempo-pulse {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            border: 3px solid #06b6d4;
-            pointer-events: none;
-            animation: pulse-ring 0.6s ease-out;
-        }
-
-        @keyframes pulse-ring {
-            from {
-                transform: scale(0.8);
-                opacity: 1;
-            }
-            to {
-                transform: scale(1.5);
-                opacity: 0;
-            }
-        }
-
-        /* CONTROL PANEL - Flexível */
-        .control-panel {
+        /* CONTROL SECTION */
+        .control-section {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 15px;
-            padding: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            padding: 15px;
             background: rgba(255, 255, 255, 0.02);
-            border-top: 1px solid rgba(6, 182, 212, 0.1);
+            border: 1px solid rgba(6, 182, 212, 0.1);
+            border-radius: 8px;
         }
 
         .control-box {
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid rgba(6, 182, 212, 0.2);
-            border-radius: 8px;
-            padding: 15px;
+            border-radius: 6px;
+            padding: 10px;
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 8px;
         }
 
         .control-label {
-            font-size: 0.75em;
+            font-size: 0.7em;
             color: #94a3b8;
             text-transform: uppercase;
             letter-spacing: 0.5px;
@@ -233,12 +221,12 @@
         }
 
         select, input[type="range"], input[type="number"], input[type="text"] {
-            padding: 8px;
+            padding: 6px;
             background: rgba(255, 255, 255, 0.08);
             border: 1px solid rgba(6, 182, 212, 0.3);
-            border-radius: 6px;
+            border-radius: 4px;
             color: #f1f5f9;
-            font-size: 0.9em;
+            font-size: 0.85em;
         }
 
         input[type="range"] {
@@ -255,17 +243,17 @@
         .btn-group {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 10px;
+            gap: 8px;
         }
 
         button {
-            padding: 12px;
+            padding: 8px;
             background: rgba(6, 182, 212, 0.2);
             border: 1px solid rgba(6, 182, 212, 0.4);
-            border-radius: 6px;
+            border-radius: 4px;
             color: #06b6d4;
             font-weight: 600;
-            font-size: 0.9em;
+            font-size: 0.8em;
             cursor: pointer;
             transition: all 0.3s;
             text-transform: uppercase;
@@ -290,38 +278,57 @@
         }
 
         /* SET LIST */
-        .setlist-container {
-            padding: 20px;
-            background: rgba(255, 255, 255, 0.01);
+        .setlist-section {
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(6, 182, 212, 0.1);
+            border-radius: 8px;
         }
 
         .setlist-title {
-            font-size: 0.85em;
+            font-size: 0.75em;
             color: #94a3b8;
             text-transform: uppercase;
             letter-spacing: 0.5px;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             font-weight: 600;
         }
 
+        .setlist-input {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .setlist-input input {
+            flex: 1;
+        }
+
+        .setlist-input button {
+            flex: 0 0 50px;
+            padding: 6px;
+            margin: 0;
+        }
+
         .setlist {
-            max-height: 250px;
+            max-height: 150px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 6px;
         }
 
         .setlist-item {
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid rgba(6, 182, 212, 0.2);
-            padding: 12px;
-            border-radius: 6px;
+            padding: 8px;
+            border-radius: 4px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             cursor: pointer;
             transition: all 0.2s;
+            font-size: 0.85em;
         }
 
         .setlist-item:hover {
@@ -337,60 +344,30 @@
 
         .setlist-info {
             flex: 1;
-            font-size: 0.9em;
         }
 
         .setlist-name {
             font-weight: 600;
             color: #f1f5f9;
-            margin-bottom: 4px;
         }
 
         .setlist-meta {
-            font-size: 0.8em;
+            font-size: 0.75em;
             color: #64748b;
         }
 
         .setlist-btn {
-            font-size: 0.75em;
-            padding: 6px 10px;
-            background: rgba(239, 68, 68, 0.2);
-            border-color: rgba(239, 68, 68, 0.4);
-            color: #ef4444;
-            margin: 0;
+            font-size: 0.7em;
+            padding: 4px 8px !important;
+            background: rgba(239, 68, 68, 0.2) !important;
+            border-color: rgba(239, 68, 68, 0.4) !important;
+            color: #ef4444 !important;
+            margin: 0 !important;
         }
 
         .setlist-btn:hover {
-            background: rgba(239, 68, 68, 0.3);
-            border-color: #ef4444;
-        }
-
-        /* RESPONSIVE */
-        @media (max-width: 768px) {
-            .tap-tempo-btn {
-                width: 140px;
-                height: 140px;
-                font-size: 1.5em;
-            }
-
-            .bpm-value {
-                font-size: 2.5em;
-            }
-
-            .main-control {
-                padding: 20px;
-                gap: 20px;
-            }
-
-            .control-panel {
-                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-            }
-
-            .mixer-container {
-                grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
-                padding: 15px;
-                gap: 10px;
-            }
+            background: rgba(239, 68, 68, 0.3) !important;
+            border-color: #ef4444 !important;
         }
 
         ::-webkit-scrollbar {
@@ -409,22 +386,31 @@
         ::-webkit-scrollbar-thumb:hover {
             background: rgba(6, 182, 212, 0.5);
         }
+
+        /* PORTRAIT MODE */
+        @media (max-height: 500px) {
+            .left-panel {
+                flex: 0 0 220px;
+                gap: 20px;
+            }
+
+            .tap-tempo-btn {
+                width: 130px;
+                height: 130px;
+                font-size: 1.5em;
+            }
+
+            .bpm-value {
+                font-size: 2.2em;
+            }
+        }
     </style>
 </head>
 <body>
-    <!-- HEADER -->
-    <div class="header">
-        <h1>🎵 Peniel Worship</h1>
-        <div class="header-status" id="status">Ready</div>
-    </div>
-
-    <!-- CONSOLE -->
-    <div class="console">
-        <!-- MIXER -->
-        <div class="mixer-container" id="mixer"></div>
-
-        <!-- MAIN CONTROL -->
-        <div class="main-control">
+    <div class="main-container">
+        <!-- LEFT PANEL -->
+        <div class="left-panel">
+            <div class="header-left">🎵 Peniel Worship</div>
             <div class="bpm-display">
                 <div class="bpm-value" id="bpmValue">120</div>
                 <div class="bpm-label">BPM</div>
@@ -432,64 +418,70 @@
             <button class="tap-tempo-btn" id="tapTempo">TAP</button>
         </div>
 
-        <!-- CONTROL PANEL -->
-        <div class="control-panel">
-            <div class="control-box">
-                <div class="control-label">Tom do Pad</div>
-                <select id="toneSelect">
-                    <option value="C">C (Dó)</option>
-                    <option value="Db">Db (Dó#)</option>
-                    <option value="D">D (Ré)</option>
-                    <option value="Eb">Eb (Ré#)</option>
-                    <option value="E">E (Mi)</option>
-                    <option value="F">F (Fá)</option>
-                    <option value="Gb">Gb (Fá#)</option>
-                    <option value="G">G (Sol)</option>
-                    <option value="Ab">Ab (Sol#)</option>
-                    <option value="A">A (Lá)</option>
-                    <option value="Bb">Bb (Lá#)</option>
-                    <option value="B">B (Si)</option>
-                </select>
-            </div>
+        <!-- CENTER PANEL -->
+        <div class="center-panel">
+            <!-- MIXER -->
+            <div class="mixer-container" id="mixer"></div>
 
-            <div class="control-box">
-                <div class="control-label">Andamento</div>
-                <select id="timeSignature">
-                    <option value="4/4">4/4</option>
-                    <option value="3/4">3/4</option>
-                    <option value="2/4">2/4</option>
-                    <option value="6/8">6/8</option>
-                    <option value="4/8">4/8</option>
-                </select>
-            </div>
+            <!-- CONTROLS -->
+            <div class="control-section">
+                <div class="control-box">
+                    <div class="control-label">Tom</div>
+                    <select id="toneSelect">
+                        <option value="C">C</option>
+                        <option value="Db">Db</option>
+                        <option value="D">D</option>
+                        <option value="Eb">Eb</option>
+                        <option value="E">E</option>
+                        <option value="F">F</option>
+                        <option value="Gb">Gb</option>
+                        <option value="G">G</option>
+                        <option value="Ab">Ab</option>
+                        <option value="A">A</option>
+                        <option value="Bb">Bb</option>
+                        <option value="B">B</option>
+                    </select>
+                </div>
 
-            <div class="control-box">
-                <div class="control-label">Volume Pad</div>
-                <input type="range" id="padVolume" min="0" max="100" value="50">
-            </div>
+                <div class="control-box">
+                    <div class="control-label">Andamento</div>
+                    <select id="timeSignature">
+                        <option value="4/4">4/4</option>
+                        <option value="3/4">3/4</option>
+                        <option value="2/4">2/4</option>
+                        <option value="6/8">6/8</option>
+                        <option value="4/8">4/8</option>
+                    </select>
+                </div>
 
-            <div class="control-box">
-                <div class="control-label">Volume Click</div>
-                <input type="range" id="clickVolume" min="0" max="100" value="30">
-            </div>
+                <div class="control-box">
+                    <div class="control-label">Vol Pad</div>
+                    <input type="range" id="padVolume" min="0" max="100" value="50">
+                </div>
 
-            <div class="control-box">
-                <div class="control-label">Ação</div>
-                <div class="btn-group">
-                    <button id="padButton">Pad</button>
-                    <button id="metronomeButton">Click</button>
+                <div class="control-box">
+                    <div class="control-label">Vol Click</div>
+                    <input type="range" id="clickVolume" min="0" max="100" value="30">
+                </div>
+
+                <div class="control-box">
+                    <div class="control-label">Ação</div>
+                    <div class="btn-group">
+                        <button id="padButton">Pad</button>
+                        <button id="metronomeButton">Click</button>
+                    </div>
                 </div>
             </div>
-        </div>
 
-        <!-- SET LIST -->
-        <div class="setlist-container">
-            <div class="setlist-title">Set List</div>
-            <div style="display: grid; grid-template-columns: 1fr auto; gap: 10px; margin-bottom: 12px;">
-                <input type="text" id="songNameInput" placeholder="Nome da música">
-                <button id="addToSetList" style="margin: 0; width: auto; padding: 8px 12px;">Add</button>
+            <!-- SET LIST -->
+            <div class="setlist-section">
+                <div class="setlist-title">Set List</div>
+                <div class="setlist-input">
+                    <input type="text" id="songNameInput" placeholder="Música">
+                    <button id="addToSetList">Add</button>
+                </div>
+                <div class="setlist" id="setlist"></div>
             </div>
-            <div class="setlist" id="setlist"></div>
         </div>
     </div>
 
@@ -503,16 +495,14 @@
         // TAP TEMPO
         let lastTapTime = 0;
         let tapTimes = [];
-        const TAP_TIMEOUT = 1000; // 1 segundo entre taps
+        const TAP_TIMEOUT = 1000;
 
         const tapTempoBtn = document.getElementById('tapTempo');
         const bpmValue = document.getElementById('bpmValue');
-        const bpmInput = document.getElementById('bpm') || { value: 120 };
 
         tapTempoBtn.addEventListener('click', () => {
             const now = Date.now();
 
-            // Reset se passou muito tempo
             if (now - lastTapTime > TAP_TIMEOUT) {
                 tapTimes = [];
             }
@@ -520,14 +510,12 @@
             tapTimes.push(now);
             lastTapTime = now;
 
-            // Pulso visual
             const pulse = document.createElement('div');
             pulse.className = 'tap-tempo-pulse';
             tapTempoBtn.appendChild(pulse);
             setTimeout(() => pulse.remove(), 600);
 
             if (tapTimes.length >= 2) {
-                // Calcular BPM
                 const intervals = [];
                 for (let i = 1; i < tapTimes.length; i++) {
                     intervals.push(tapTimes[i] - tapTimes[i - 1]);
@@ -540,7 +528,6 @@
                     updateBpm(newBpm);
                 }
 
-                // Keep only last 4 taps
                 if (tapTimes.length > 4) {
                     tapTimes.shift();
                 }
@@ -549,9 +536,6 @@
 
         function updateBpm(value) {
             bpmValue.textContent = value;
-            if (bpmInput && bpmInput.value) {
-                bpmInput.value = value;
-            }
         }
 
         // PAD & METRONOME LOGIC
@@ -569,9 +553,7 @@
         const songNameInput = document.getElementById('songNameInput');
         const addToSetListBtn = document.getElementById('addToSetList');
         const setlistContainer = document.getElementById('setlist');
-        const statusEl = document.getElementById('status');
 
-        // Tone map for audio files
         const toneFiles = {
             'C': 'C', 'Db': 'Db', 'D': 'D', 'Eb': 'Eb', 'E': 'E', 'F': 'F',
             'Gb': 'Gb', 'G': 'G', 'Ab': 'Ab', 'A': 'A', 'Bb': 'Bb', 'B': 'B'
@@ -609,15 +591,13 @@
                 panNode.connect(audioContext.destination);
 
                 gainNode.gain.value = volume;
-                panNode.pan.value = 0.3; // Direita
+                panNode.pan.value = 0.3;
 
                 source.start(0);
 
                 isPlayingPad = true;
                 padButton.classList.add('playing');
-                statusEl.textContent = `Pad: ${tone}`;
 
-                // Store source for stopping
                 padButton._source = source;
                 padButton._gainNode = gainNode;
             } catch (error) {
@@ -632,7 +612,6 @@
             }
             isPlayingPad = false;
             padButton.classList.remove('playing');
-            statusEl.textContent = 'Ready';
         }
 
         // METRONOME BUTTON
@@ -659,7 +638,6 @@
 
             isPlayingMetronome = true;
             metronomeButton.classList.add('playing');
-            statusEl.textContent = `Click: ${bpm} BPM`;
         }
 
         function playClick(volume, isFirstBeat) {
@@ -675,7 +653,7 @@
             gain.gain.setValueAtTime(volume, audioContext.currentTime);
             gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
 
-            pan.pan.value = -0.3; // Esquerda
+            pan.pan.value = -0.3;
 
             osc.start(audioContext.currentTime);
             osc.stop(audioContext.currentTime + 0.1);
@@ -685,7 +663,6 @@
             clearInterval(metronomeInterval);
             isPlayingMetronome = false;
             metronomeButton.classList.remove('playing');
-            statusEl.textContent = 'Ready';
         }
 
         // SET LIST
@@ -715,7 +692,7 @@
                 div.innerHTML = `
                     <div class="setlist-info">
                         <div class="setlist-name">${item.name}</div>
-                        <div class="setlist-meta">${item.tone} • ${item.bpm} BPM • ${item.timeSignature}</div>
+                        <div class="setlist-meta">${item.tone} • ${item.bpm} BPM</div>
                     </div>
                     <button class="setlist-btn" onclick="removeSetListItem(${item.id})">✕</button>
                 `;
@@ -754,13 +731,6 @@
 
         renderSetList();
         renderMixer();
-
-        // BPM UPDATE
-        document.addEventListener('input', (e) => {
-            if (e.target.id === 'bpm') {
-                updateBpm(e.target.value);
-            }
-        });
     </script>
 </body>
 </html>
