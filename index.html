@@ -16,8 +16,8 @@
         }
 
         body {
-            background: linear-gradient(135deg, #0f172a 0%, #1a1f3a 100%);
-            color: #f1f5f9;
+            background: #000000;
+            color: #ffffff;
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
             padding: 0;
             min-height: 100vh;
@@ -39,19 +39,17 @@
             justify-content: center;
             align-items: center;
             padding: 20px;
-            background: linear-gradient(135deg, rgba(6, 182, 212, 0.05), rgba(14, 165, 233, 0.05));
-            border-right: 2px solid rgba(6, 182, 212, 0.2);
+            background: #000000;
+            border-right: 2px solid #ffffff;
             gap: 30px;
         }
 
         .header-left {
-            font-size: 1em;
+            font-size: 1.2em;
             font-weight: 700;
-            background: linear-gradient(135deg, #06b6d4, #0ea5e9);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            color: #ffffff;
             text-align: center;
+            letter-spacing: 1px;
         }
 
         .bpm-section {
@@ -65,15 +63,15 @@
         .bpm-value {
             font-size: 3em;
             font-weight: 700;
-            color: #06b6d4;
+            color: #ffffff;
             font-family: 'Monaco', 'Courier New', monospace;
             line-height: 1;
-            text-shadow: 0 0 20px rgba(6, 182, 212, 0.3);
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
         }
 
         .bpm-label {
             font-size: 0.75em;
-            color: #94a3b8;
+            color: #cccccc;
             text-transform: uppercase;
             letter-spacing: 1px;
         }
@@ -94,51 +92,51 @@
             width: 100%;
             height: 100%;
             border-radius: 50%;
-            border: 4px solid #06b6d4;
+            border: 4px solid #ffffff;
             background: conic-gradient(
                 from 0deg,
-                rgba(6, 182, 212, 0.3) 0deg,
-                rgba(6, 182, 212, 0.1) 180deg,
-                rgba(6, 182, 212, 0.05) 360deg
+                rgba(255, 255, 255, 0.1) 0deg,
+                rgba(255, 255, 255, 0.05) 180deg,
+                rgba(255, 255, 255, 0.02) 360deg
             );
             display: flex;
             align-items: center;
             justify-content: center;
             position: relative;
             box-shadow:
-                inset 0 2px 8px rgba(0, 0, 0, 0.3),
-                0 0 30px rgba(6, 182, 212, 0.2);
+                inset 0 2px 8px rgba(0, 0, 0, 0.5),
+                0 0 30px rgba(255, 255, 255, 0.1);
             transition: box-shadow 0.3s;
         }
 
         .bpm-dial:hover {
             box-shadow:
-                inset 0 2px 8px rgba(0, 0, 0, 0.3),
-                0 0 50px rgba(6, 182, 212, 0.4);
+                inset 0 2px 8px rgba(0, 0, 0, 0.5),
+                0 0 50px rgba(255, 255, 255, 0.2);
         }
 
         .bpm-dial-center {
             width: 60%;
             height: 60%;
             border-radius: 50%;
-            background: radial-gradient(circle at 30% 30%, #06b6d4, #0ea5e9);
+            background: radial-gradient(circle at 30% 30%, #ffffff, #cccccc);
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 2em;
-            box-shadow: 0 4px 12px rgba(6, 182, 212, 0.4);
+            box-shadow: 0 4px 12px rgba(255, 255, 255, 0.2);
         }
 
         .bpm-dial-pointer {
             position: absolute;
             width: 4px;
             height: 45%;
-            background: linear-gradient(to top, #06b6d4, #06b6d4);
+            background: linear-gradient(to top, #ffffff, #ffffff);
             top: 5%;
             left: 50%;
             transform: translateX(-50%);
             border-radius: 2px;
-            box-shadow: 0 0 10px rgba(6, 182, 212, 0.6);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
             transform-origin: center 95%;
         }
 
@@ -146,7 +144,7 @@
             position: absolute;
             width: 2px;
             height: 15px;
-            background: rgba(6, 182, 212, 0.4);
+            background: rgba(255, 255, 255, 0.4);
             left: 50%;
             transform-origin: center 155px;
             margin-left: -1px;
@@ -164,9 +162,9 @@
             width: 140px;
             height: 140px;
             border-radius: 50%;
-            border: 3px solid #06b6d4;
-            background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(14, 165, 233, 0.2));
-            color: #06b6d4;
+            border: 3px solid #ffffff;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            color: #ffffff;
             font-size: 1.8em;
             font-weight: 700;
             cursor: pointer;
@@ -174,14 +172,14 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 0 40px rgba(6, 182, 212, 0.2);
+            box-shadow: 0 0 40px rgba(255, 255, 255, 0.1);
             position: relative;
             overflow: hidden;
         }
 
         .tap-tempo-btn:hover {
-            background: linear-gradient(135deg, rgba(6, 182, 212, 0.4), rgba(14, 165, 233, 0.4));
-            box-shadow: 0 0 60px rgba(6, 182, 212, 0.4);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.15));
+            box-shadow: 0 0 60px rgba(255, 255, 255, 0.2);
             transform: scale(1.05);
         }
 
@@ -194,7 +192,7 @@
             width: 100%;
             height: 100%;
             border-radius: 50%;
-            border: 3px solid #06b6d4;
+            border: 3px solid #ffffff;
             pointer-events: none;
             animation: pulse-ring 0.6s ease-out;
         }
@@ -226,15 +224,15 @@
             gap: 10px;
             padding: 15px;
             background: rgba(255, 255, 255, 0.02);
-            border: 1px solid rgba(6, 182, 212, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 8px;
             overflow-x: auto;
         }
 
         .tone-card {
             flex: 0 0 70px;
-            background: rgba(15, 23, 42, 0.8);
-            border: 2px solid rgba(6, 182, 212, 0.2);
+            background: rgba(50, 50, 50, 0.8);
+            border: 2px solid rgba(255, 255, 255, 0.2);
             border-radius: 8px;
             padding: 12px;
             text-align: center;
@@ -250,15 +248,15 @@
         }
 
         .tone-card:hover {
-            border-color: rgba(6, 182, 212, 0.5);
-            background: rgba(30, 41, 59, 0.9);
+            border-color: rgba(255, 255, 255, 0.5);
+            background: rgba(80, 80, 80, 0.9);
         }
 
         .tone-card.active {
-            background: linear-gradient(135deg, rgba(6, 182, 212, 0.4), rgba(14, 165, 233, 0.4));
-            border-color: #06b6d4;
-            color: #06b6d4;
-            box-shadow: 0 0 20px rgba(6, 182, 212, 0.4);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.2));
+            border-color: #ffffff;
+            color: #ffffff;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
         }
 
         .tone-name {
@@ -295,26 +293,26 @@
             width: 100%;
             padding: 10px;
             background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(6, 182, 212, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.3);
             border-radius: 6px;
-            color: #f1f5f9;
+            color: #ffffff;
             font-size: 0.9em;
             cursor: pointer;
         }
 
         select:focus {
             outline: none;
-            border-color: #06b6d4;
+            border-color: #ffffff;
             background: rgba(255, 255, 255, 0.12);
         }
 
         .play-btn {
             flex: 0 0 160px;
             padding: 15px 20px;
-            background: linear-gradient(135deg, rgba(6, 182, 212, 0.3), rgba(14, 165, 233, 0.3));
-            border: 2px solid rgba(6, 182, 212, 0.5);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.15));
+            border: 2px solid rgba(255, 255, 255, 0.4);
             border-radius: 8px;
-            color: #06b6d4;
+            color: #ffffff;
             font-weight: 700;
             font-size: 1em;
             cursor: pointer;
@@ -324,22 +322,22 @@
         }
 
         .play-btn:hover {
-            background: linear-gradient(135deg, rgba(6, 182, 212, 0.5), rgba(14, 165, 233, 0.5));
-            border-color: #06b6d4;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.25));
+            border-color: #ffffff;
             transform: scale(1.05);
         }
 
         .play-btn.playing {
-            background: linear-gradient(135deg, rgba(34, 197, 94, 0.4), rgba(34, 197, 94, 0.4));
-            border-color: #22c55e;
-            color: #22c55e;
+            background: linear-gradient(135deg, rgba(255, 100, 100, 0.3), rgba(255, 100, 100, 0.3));
+            border-color: #ff6464;
+            color: #ff6464;
         }
 
         /* SET LIST SECTION */
         .setlist-section {
             padding: 15px;
             background: rgba(255, 255, 255, 0.02);
-            border: 1px solid rgba(6, 182, 212, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 8px;
             display: flex;
             flex-direction: column;
@@ -348,7 +346,7 @@
 
         .setlist-title {
             font-size: 0.75em;
-            color: #94a3b8;
+            color: #cccccc;
             text-transform: uppercase;
             letter-spacing: 0.5px;
             font-weight: 600;
@@ -364,28 +362,28 @@
             flex: 1;
             padding: 10px;
             background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(6, 182, 212, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.3);
             border-radius: 6px;
-            color: #f1f5f9;
+            color: #ffffff;
             font-size: 0.9em;
         }
 
         .setlist-name-box input::placeholder {
-            color: #64748b;
+            color: #999999;
         }
 
         .setlist-name-box input:focus {
             outline: none;
-            border-color: #06b6d4;
+            border-color: #ffffff;
             background: rgba(255, 255, 255, 0.12);
         }
 
         .btn-create-setlist {
             padding: 10px 15px;
-            background: rgba(6, 182, 212, 0.2);
-            border: 1px solid rgba(6, 182, 212, 0.4);
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
             border-radius: 6px;
-            color: #06b6d4;
+            color: #ffffff;
             font-weight: 600;
             font-size: 0.85em;
             cursor: pointer;
@@ -394,8 +392,8 @@
         }
 
         .btn-create-setlist:hover {
-            background: rgba(6, 182, 212, 0.3);
-            border-color: #06b6d4;
+            background: rgba(255, 255, 255, 0.15);
+            border-color: #ffffff;
         }
 
         /* ADD MUSIC TO SET LIST */
@@ -411,24 +409,24 @@
         .add-music-box input, .add-music-box select {
             padding: 8px;
             background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(6, 182, 212, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.3);
             border-radius: 4px;
-            color: #f1f5f9;
+            color: #ffffff;
             font-size: 0.85em;
         }
 
         .add-music-box input:focus, .add-music-box select:focus {
             outline: none;
-            border-color: #06b6d4;
+            border-color: #ffffff;
             background: rgba(255, 255, 255, 0.12);
         }
 
         .btn-add-music {
             padding: 8px 15px;
-            background: rgba(6, 182, 212, 0.2);
-            border: 1px solid rgba(6, 182, 212, 0.4);
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
             border-radius: 4px;
-            color: #06b6d4;
+            color: #ffffff;
             font-weight: 600;
             font-size: 0.8em;
             cursor: pointer;
@@ -437,8 +435,8 @@
         }
 
         .btn-add-music:hover {
-            background: rgba(6, 182, 212, 0.3);
-            border-color: #06b6d4;
+            background: rgba(255, 255, 255, 0.15);
+            border-color: #ffffff;
         }
 
         /* SET LIST ITEMS */
@@ -452,7 +450,7 @@
 
         .setlist-item {
             background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(6, 182, 212, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
             padding: 10px;
             border-radius: 6px;
             display: grid;
@@ -463,17 +461,17 @@
         }
 
         .setlist-item:hover {
-            background: rgba(6, 182, 212, 0.1);
-            border-color: rgba(6, 182, 212, 0.4);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.4);
         }
 
         .setlist-name {
             font-weight: 600;
-            color: #f1f5f9;
+            color: #ffffff;
         }
 
         .setlist-meta {
-            color: #94a3b8;
+            color: #cccccc;
             font-size: 0.8em;
         }
 
@@ -488,45 +486,45 @@
         }
 
         .btn-edit-item {
-            background: rgba(59, 130, 246, 0.2);
-            border: 1px solid rgba(59, 130, 246, 0.4);
-            color: #3b82f6;
+            background: rgba(100, 150, 255, 0.2);
+            border: 1px solid rgba(100, 150, 255, 0.4);
+            color: #6496ff;
         }
 
         .btn-edit-item:hover {
-            background: rgba(59, 130, 246, 0.3);
-            border-color: #3b82f6;
+            background: rgba(100, 150, 255, 0.3);
+            border-color: #6496ff;
         }
 
         .btn-delete-item {
-            background: rgba(239, 68, 68, 0.2);
-            border: 1px solid rgba(239, 68, 68, 0.4);
-            color: #ef4444;
+            background: rgba(255, 100, 100, 0.2);
+            border: 1px solid rgba(255, 100, 100, 0.4);
+            color: #ff6464;
         }
 
         .btn-delete-item:hover {
-            background: rgba(239, 68, 68, 0.3);
-            border-color: #ef4444;
+            background: rgba(255, 100, 100, 0.3);
+            border-color: #ff6464;
         }
 
         .btn-play-item {
             padding: 4px 12px !important;
-            background: rgba(34, 197, 94, 0.2) !important;
-            border: 1px solid rgba(34, 197, 94, 0.4) !important;
-            color: #22c55e !important;
+            background: rgba(100, 200, 100, 0.2) !important;
+            border: 1px solid rgba(100, 200, 100, 0.4) !important;
+            color: #64c864 !important;
             margin: 0 !important;
             font-size: 0.75em !important;
         }
 
         .btn-play-item:hover {
-            background: rgba(34, 197, 94, 0.3) !important;
-            border-color: #22c55e !important;
+            background: rgba(100, 200, 100, 0.3) !important;
+            border-color: #64c864 !important;
         }
 
         .btn-play-item.playing {
-            background: rgba(239, 68, 68, 0.3) !important;
-            border-color: #ef4444 !important;
-            color: #ef4444 !important;
+            background: rgba(255, 100, 100, 0.3) !important;
+            border-color: #ff6464 !important;
+            color: #ff6464 !important;
         }
 
         ::-webkit-scrollbar {
@@ -538,12 +536,12 @@
         }
 
         ::-webkit-scrollbar-thumb {
-            background: rgba(6, 182, 212, 0.3);
+            background: rgba(255, 255, 255, 0.3);
             border-radius: 3px;
         }
 
         ::-webkit-scrollbar-thumb:hover {
-            background: rgba(6, 182, 212, 0.5);
+            background: rgba(255, 255, 255, 0.5);
         }
     </style>
 </head>
@@ -551,7 +549,7 @@
     <div class="main-container">
         <!-- LEFT PANEL -->
         <div class="left-panel">
-            <img src="logo-peniel.png" style="width: 80px; height: 80px; border-radius: 50%; margin-bottom: 10px; border: 2px solid #06b6d4;">
+            <img src="logo-peniel.png" style="width: 150px; height: 150px; border-radius: 50%; margin-bottom: 20px; border: 3px solid #ffffff;">
             <div class="header-left">Peniel Worship</div>
 
             <div class="bpm-section">
