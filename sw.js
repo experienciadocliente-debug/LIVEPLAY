@@ -1,4 +1,4 @@
-const CACHE_NAME = 'liveplay-v1';
+const CACHE_NAME = 'peniel-worship-v2';
 const FILES_TO_CACHE = [
   '/',
   '/index.html',
