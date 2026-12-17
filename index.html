@@ -812,7 +812,7 @@
                 panNode.connect(audioContext.destination);
 
                 gainNode.gain.value = 2.0; // VOLUME AMPLIFICADO
-                panNode.pan.value = -0.5; // PAD NA ESQUERDA
+                panNode.pan.value = -1.0; // PAD COMPLETAMENTE NA ESQUERDA
                 source.start(0);
 
                 playBtn._padSource = source;
@@ -845,7 +845,7 @@
             gain.gain.setValueAtTime(volume, audioContext.currentTime);
             gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
 
-            pan.pan.value = 0.5; // CLICK NA DIREITA
+            pan.pan.value = 1.0; // CLICK COMPLETAMENTE NA DIREITA
 
             osc.start(audioContext.currentTime);
             osc.stop(audioContext.currentTime + 0.1);
